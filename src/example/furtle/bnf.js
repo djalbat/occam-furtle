@@ -140,21 +140,21 @@ const bnf =  `
       
       bracketedTerm           ::=  "(" term ")" ; 
       
-      comparisonTerm          ::=  term ( "==" | "!=" ) term (-2) ; 
+      comparisonTerm          ::=  term ( "==" | "!=" ) term ( ) ; 
       
-      logicalTerm             ::=  term ( "||" | "&&" ) term (-1) ; 
+      logicalTerm             ::=  term ( "||" | "&&" ) term ( ) ; 
   
-      negatedTerm             ::=  "!"<NO_WHITESPACE>term (-3) ; 
+      negatedTerm             ::=  "!"<NO_WHITESPACE>term ( ) ; 
       
   
       
       term                    ::=  bracketedTerm
       
-                                |  comparisonTerm ( ) 
+                                |  comparisonTerm (-2) 
       
-                                |  logicalTerm  ( )
+                                |  logicalTerm  (-1)
       
-                                |  negatedTerm ( ) 
+                                |  negatedTerm (3) 
       
                                 |  primitive 
       
