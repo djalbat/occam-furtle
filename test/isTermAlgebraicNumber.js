@@ -1,37 +1,35 @@
 "use strict";
 
-const { queryUtilities } = require("occam-query"),
-      { levels, arrayUtilities } =require("necessary");
+const { levels } =require("necessary"),
+      { queryUtilities } = require("occam-query");
 
 const { createSuite } = require("./helpers/test"),
       { nominalValuesFromContent } = require("./helpers/nominal");
 
-const { first } = arrayUtilities,
-      { nodesQuery } = queryUtilities,
-      { TRACE_LEVEL } = levels;
+const { ERROR_LEVEL } = levels,
+      { nodeQuery } = queryUtilities;
 
-const logLevel = TRACE_LEVEL,
+const logLevel = ERROR_LEVEL,
       filePath = "algebraic-numbers/Functions/Algebraic numbers.ftl",
       projectName = "algebraic-numbers",
       procedureName = "isTermAlgebraicNumber",
       projectsDirectoryPath = "../../Mathematics";
 
-const termNodesQuery = nodesQuery("/step/statement/equality!/term"),
-      content = `2x = x
+const termNodeQuery = nodeQuery("/step/statement/equality!/term[0]"),
+      indeterminateTermNodeQuery = nodeQuery("/term/argument[1]/term/argument[1]/term"),
+      content = ` 1𝘴𝘵 𝘳𝘰𝘰𝘵 𝘰𝘧 2x = x
 `;
 
-describe.skip(projectName, () => {
+describe(projectName, () => {
   createSuite(logLevel, filePath, projectName, procedureName, projectsDirectoryPath, (context) => {
     const nominalValues = nominalValuesFromContent(content, (node) => {
       const statementNode = node, ///
-            termNodes = termNodesQuery(statementNode),
-            firstTermNode = first(termNodes);
-
-      node = firstTermNode; ///
-
-      const nodes = [
-        node
-      ];
+            termNode = termNodeQuery(statementNode),
+            indeterminateTermNode = indeterminateTermNodeQuery(termNode),
+            nodes = [
+              termNode,
+              indeterminateTermNode
+            ];
 
       return nodes;
     }, context);

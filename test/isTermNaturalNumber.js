@@ -12,7 +12,7 @@ const { nodeQuery } = queryUtilities,
 const logLevel = ERROR_LEVEL,
       filePath = "decimal-numbers/Functions/Natural numbers.ftl",
       projectName = "decimal-numbers",
-      procedureName = "isTermNaturalNumber",
+      procedureName = "isTermDecimalNaturalNumber",
       projectsDirectoryPath = "../../Mathematics";
 
 const termNodeQuery = nodeQuery("/step/statement/equality!/term[0]"),

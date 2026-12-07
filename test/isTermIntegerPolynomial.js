@@ -19,7 +19,7 @@ const termNodesQuery = nodesQuery("/step/statement/equality!/term"),
       content = `-12x^2 - 12x^2 = x
 `;
 
-describe.only(projectName, () => {
+describe(projectName, () => {
   createSuite(logLevel, filePath, projectName, procedureName, projectsDirectoryPath, (context) => {
     const nominalValues = nominalValuesFromContent(content, (node) => {
       const statementNode = node, ///
