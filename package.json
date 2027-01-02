@@ -1,7 +1,7 @@
 {
   "name": "occam-furtle",
   "author": "James Smith",
-  "version": "3.0.720",
+  "version": "3.0.721",
   "license": "MIT, Anti-996",
   "homepage": "https://github.com/djalbat/occam-furtle",
   "description": "Occam's Furtle language.",
@@ -23,14 +23,14 @@
     "easy": "^25.1.2",
     "easy-layout": "^6.0.396",
     "easy-with-style": "^3.0.630",
-    "esbuild": "0.11.14",
+    "esbuild": "^0.27.2",
     "juxtapose": "^4.0.147",
     "lively-cli": "^3.0.3",
     "occam-grammar-utilities": "^8.1.270",
     "occam-model": "^1.0.676",
     "occam-server": "^7.0.176",
     "subservience": "^1.2.24",
-    "watchful-cli": "^1.7.102"
+    "watchful-cli": "^1.7.109"
   },
   "scripts": {
     "start": "node ./bin/main.js",
